@@ -11,5 +11,34 @@ document.querySelector('#app').innerHTML = `
       
       <input class="mt-4 block" type="file" accept=".pdf,.jpg,.jpeg,.png">
     </section>
+
+    <form class="mt-8 grid gap-8 rounded-xl border p-6">
+      <h2 class="text-xl font-semibold sm:col-span-2"> Customer detail</h2>
+      
+      <label class="grid gap-1">
+        Full name
+        <input class="rounded border p-2" name="fullName" type="text">
+      </label>
+
+      <label class="grid gap-1">
+        Address
+        <input class="rounded border p-2" name="address" type="text">
+      </label>
+
+      <label class="grid gap-1">
+        Postal code
+        <input class="rounded border p-2" name="postalCode" type="text">
+      </label>
+
+      <label class="grid gap-1">
+        City / area
+        <input class="rounded border p-2" name="city" type="text">
+      </label>
+
+      <label class="grid gap-1 sm:col-span-2">
+        Supply number
+        <input class="rounded border p-2" name="supplyNumber" type="text">
+      </label>
+    </form>
   </main>
 `
