@@ -10,7 +10,7 @@ document.querySelector('#app').innerHTML = `
       <section class="mt-8 rounded-xl border p-6">
         <h2> Upload a Bill </h2> 
         
-        <input class="mt-4 block" type="file" accept=".pdf,.jpg,.jpeg,.png">
+        <input class="mt-4 block" type="file" name="bill" accept=".pdf,.jpg,.jpeg,.png" required>
       </section>
 
     
