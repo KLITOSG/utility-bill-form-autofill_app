@@ -1,3 +1,4 @@
+
 import './style.css';
 
 document.querySelector('#app').innerHTML = `
@@ -49,7 +50,7 @@ document.querySelector('#app').innerHTML = `
 `
 const form = document.querySelector('#customer-form')
 
-form.addEventListener('submit',(event) => {
+form.addEventListener('submit',async (event) => {
   event.preventDefault()
 
   const formData = new FormData(form)
@@ -66,5 +67,11 @@ form.addEventListener('submit',(event) => {
     alert('The file must be 10 MB or smaller.')
     return
   }
-  console.log('Fields captured:', [...formData.keys()])
+  const response = await fetch('/api/extract', {
+    method:'POST',
+    body: formData,
+  })
+
+  const result = await response.json()
+  console.log('Server response:', result)
 })
