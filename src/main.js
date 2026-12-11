@@ -6,7 +6,7 @@ document.querySelector('#app').innerHTML = `
       Electricity bill form
     </h1>
 
-    <form class="mt-8 grid gap-8 rounded-xl border p-6 sm:grid-cols-2">
+    <form id="customer-form" class="mt-8 grid gap-8 rounded-xl border p-6 sm:grid-cols-2">
       <section class="mt-8 rounded-xl border p-6">
         <h2> Upload a Bill </h2> 
         
@@ -49,9 +49,22 @@ document.querySelector('#app').innerHTML = `
 `
 const form = document.querySelector('#customer-form')
 
-form.addEventListener('submit',(Event) => {
-  Event.preventDefault()
+form.addEventListener('submit',(event) => {
+  event.preventDefault()
 
-  const fromData = new FormData(form)
-  console.log('Fields captured:', [...FormData.keys()])
+  const formData = new FormData(form)
+  const billfile = formData.get('bill')
+  const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png']
+  const maxFileSize = 10*1024*1024
+
+  if(!allowedTypes.includes(billfile.type)) {
+    alert('Please select a PDF, JPG, or PNG file.')
+    return
+  }
+
+  if(billfile.size > maxFileSize) {
+    alert('The file must be 10 MB or smaller.')
+    return
+  }
+  console.log('Fields captured:', [...formData.keys()])
 })
