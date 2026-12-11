@@ -41,7 +41,17 @@ document.querySelector('#app').innerHTML = `
         <input class="rounded border p-2" name="supplyNumber" type="text">
       </label>
 
-      <button class="rounded bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800 sm:col-span-2"></>
+      <button class="rounded bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800 sm:col-span-2" type="submit">
+       Continue
+      </button>
     </form>
   </main>
 `
+const form = document.querySelector('#customer-form')
+
+form.addEventListener('submit',(Event) => {
+  Event.preventDefault()
+
+  const fromData = new FormData(form)
+  console.log('Fields captured:', [...FormData.keys()])
+})
