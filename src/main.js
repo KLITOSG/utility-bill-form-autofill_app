@@ -6,18 +6,19 @@ document.querySelector('#app').innerHTML = `
       Electricity bill form
     </h1>
 
-    <section class="mt-8 rounded-xl border p-6">
-      <h2> Upload a Bill </h2> 
-      
-      <input class="mt-4 block" type="file" accept=".pdf,.jpg,.jpeg,.png">
-    </section>
+    <form class="mt-8 grid gap-8 rounded-xl border p-6 sm:grid-cols-2">
+      <section class="mt-8 rounded-xl border p-6">
+        <h2> Upload a Bill </h2> 
+        
+        <input class="mt-4 block" type="file" accept=".pdf,.jpg,.jpeg,.png">
+      </section>
 
-    <form class="mt-8 grid gap-8 rounded-xl border p-6">
+    
       <h2 class="text-xl font-semibold sm:col-span-2"> Customer detail</h2>
-      
+        
       <label class="grid gap-1">
-        Full name
-        <input class="rounded border p-2" name="fullName" type="text">
+       Full name
+       <input class="rounded border p-2" name="fullName" type="text">
       </label>
 
       <label class="grid gap-1">
@@ -39,6 +40,8 @@ document.querySelector('#app').innerHTML = `
         Supply number
         <input class="rounded border p-2" name="supplyNumber" type="text">
       </label>
+
+      <button class="rounded bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800 sm:col-span-2"></>
     </form>
   </main>
 `
