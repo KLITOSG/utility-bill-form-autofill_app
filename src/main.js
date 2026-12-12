@@ -135,7 +135,7 @@ try {
  const inputCostUsd =
   (result.metrics.inputTokens * pricing.standardInputUsdPerMillion) / 1_000_000
  const outputCostUsd =
-  (result.metrics.outputTokens * pricing.standardOutputUsdPerMillion) / 1_000_000
+  (result.metrics.billableOutputTokens * pricing.standardOutputUsdPerMillion) / 1_000_000
  const paidCostUsd = inputCostUsd + outputCostUsd
 
  extractionResults.push({
@@ -152,12 +152,13 @@ try {
       totalCostUsd: Number(paidCostUsd.toFixed(10)),
       totalCostEur: Number((paidCostUsd / pricing.usdPerEur).toFixed(10)),
       calculation:
-        `(${result.metrics.inputTokens} × $${pricing.standardInputUsdPerMillion} + ${result.metrics.outputTokens} × $${pricing.standardOutputUsdPerMillion}) ÷ 1,000,000 ÷ ${pricing.usdPerEur} USD/EUR`,
+        `(${result.metrics.inputTokens} × $${pricing.standardInputUsdPerMillion} + ${result.metrics.billableOutputTokens} × $${pricing.standardOutputUsdPerMillion}) ÷ 1,000,000 ÷ ${pricing.usdPerEur} USD/EUR`,
     },
     pricing: {
       tier: 'Standard paid tier equivalent; Gemini free-tier API usage is $0 while within quota.',
       inputUsdPerMillionTokens: pricing.standardInputUsdPerMillion,
       outputUsdPerMillionTokensIncludingThinking: pricing.standardOutputUsdPerMillion,
+      billableOutputTokens: result.metrics.billableOutputTokens,
       pricingDate: pricing.pricingDate,
       pricesValidThrough: pricing.pricesValidThrough,
       exchangeRateUsdPerEur: pricing.usdPerEur,
