@@ -66,6 +66,15 @@ const submissionStatus = document.querySelector('#submission-status')
 const extractButton = document.querySelector('#extract-button')
 const downloadButton = document.querySelector('#download-results')
 const extractionResults = []
+const pricing = {
+  model: 'gemini-3.8-flash',
+  standardInputUsdPerMillion: 0.75,
+  standardOutputUsdPerMillion: 3.75,
+  pricingDate: '2026-12-12',
+  pricesValidThrough: '2026-12-31',
+  usdPerEur: 1.082,
+  exchangeRateDate: '2026-12-11',
+}
 
 downloadButton.addEventListener('click', () => {
   const json = JSON.stringify(extractionResults, null, 2)
@@ -123,11 +132,41 @@ try {
     return
   }
  
+ const inputCostUsd =
+  (result.metrics.inputTokens * pricing.standardInputUsdPerMillion) / 1_000_000
+ const outputCostUsd =
+  (result.metrics.outputTokens * pricing.standardOutputUsdPerMillion) / 1_000_000
+ const paidCostUsd = inputCostUsd + outputCostUsd
+
  extractionResults.push({
   billNumber: extractionResults.length + 1,
-  model: 'gemini-3.8-flash',
+  model: pricing.model,
   fields: result.fields,
   metrics: result.metrics,
+  cost: {
+    actualFreeTierCostEur: 0,
+    standardPaidEstimate: {
+      inputCostUsd: Number(inputCostUsd.toFixed(10)),
+      outputCostUsd: Number(outputCostUsd.toFixed(10)),
+      totalCostUsd: Number(paidCostUsd.toFixed(10)),
+      totalCostEur: Number((paidCostUsd / pricing.usdPerEur).toFixed(10)),
+      calculation:
+        `(${result.metrics.inputTokens} × $${pricing.standardInputUsdPerMillion} + ${result.metrics.outputTokens} × $${pricing.standardOutputUsdPerMillion}) ÷ 1,000,000 ÷ ${pricing.usdPerEur} USD/EUR`,
+    },
+    pricing: {
+      tier: 'Standard paid tier equivalent; Gemini free-tier API usage is $0 while within quota.',
+      inputUsdPerMillionTokens: pricing.standardInputUsdPerMillion,
+      outputUsdPerMillionTokensIncludingThinking: pricing.standardOutputUsdPerMillion,
+      pricingDate: pricing.pricingDate,
+      pricesValidThrough: pricing.pricesValidThrough,
+      exchangeRateUsdPerEur: pricing.usdPerEur,
+      exchangeRateDate: pricing.exchangeRateDate,
+    },
+    sources: [
+      'https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash',
+      'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
+    ],
+  },
 })
 
 downloadButton.disabled = false
