@@ -11,11 +11,47 @@ const gemini = new GoogleGenAI({
 
 
 const app = express()
+app.set('trust proxy', 1)
 const upload = multer({
     storage: multer.memoryStorage(),
     limits: {fileSize: 10*1024*1024},
 })
 const port = process.env.PORT || 3000
+const extractionAttempts = new Map()
+const extractionWindowMs = 15 * 60 * 1000
+const extractionLimit = 10
+let requestsSinceRateLimitCleanup = 0
+
+function limitExtractionRequests(request, response, next) {
+  const now = Date.now()
+  const clientIp = request.ip ?? request.socket.remoteAddress
+  let clientUsage = extractionAttempts.get(clientIp)
+
+  if (!clientUsage || now >= clientUsage.resetAt) {
+    clientUsage = { count: 0, resetAt: now + extractionWindowMs }
+  }
+
+  if (clientUsage.count >= extractionLimit) {
+    const retryAfterSeconds = Math.ceil((clientUsage.resetAt - now) / 1000)
+    response.set('Retry-After', String(retryAfterSeconds))
+    return response.status(429).json({
+      error: 'Demo limit reached. Please try again in a few minutes.',
+    })
+  }
+
+  clientUsage.count += 1
+  extractionAttempts.set(clientIp, clientUsage)
+
+  requestsSinceRateLimitCleanup += 1
+  if (requestsSinceRateLimitCleanup >= 100) {
+    for (const [ip, usage] of extractionAttempts) {
+      if (now >= usage.resetAt) extractionAttempts.delete(ip)
+    }
+    requestsSinceRateLimitCleanup = 0
+  }
+
+  next()
+}
 
 const billFieldsSchema = {
   type: 'object',
@@ -50,7 +86,7 @@ app.get('/api/health', (_request,response) => {
     response.json({status: 'ok'})
 })
 
-app.post('/api/extract', upload.single('bill'), async (request, response) => {
+app.post('/api/extract', limitExtractionRequests, upload.single('bill'), async (request, response) => {
   if (!request.file) {
     return response.status(400).json({ error: 'Bill file is required.' })
   }
