@@ -154,9 +154,10 @@ try {
     metrics: {
       responseTimeMs,
       inputTokens: usage.total_input_tokens ?? 0,
-      outputTokens:
-        (usage.total_output_tokens ?? 0) + (usage.total_thought_tokens ?? 0),
+      outputTokens: usage.total_output_tokens ?? 0,
       thoughtTokens: usage.total_thought_tokens ?? 0,
+      billableOutputTokens:
+        (usage.total_output_tokens ?? 0) + (usage.total_thought_tokens ?? 0),
     },
   })
 } catch (error) {
