@@ -1,17 +1,21 @@
 import express from 'express'
 import dotenv from 'dotenv'
-import OpenAI from 'openai'
 import multer from 'multer'
+import { GoogleGenAI } from '@google/genai'
 
 dotenv.config()
-const openai = new OpenAI()
+const gemini = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+})
+
+
 
 const app = express()
 const upload = multer({
     storage: multer.memoryStorage(),
     limits: {fileSize: 10*1024*1024},
 })
-const port = 3000
+const port = process.env.PORT || 3000
 
 const billFieldsSchema = {
   type: 'object',
@@ -70,71 +74,63 @@ const detectedMimeType = isPdf
     : 'image/png'
   
 const base64File = buffer.toString('base64')
-const dataUrl = `data:${detectedMimeType};base64,${base64File}`
 
-const modelFileInput =
-  detectedMimeType === 'application/pdf'
-    ? {
-        type: 'input_file',
-        filename: 'electricity-bill.pdf',
-        file_data: dataUrl,
-        detail: 'high',
-      }
-    : {
-        type: 'input_image',
-        image_url: dataUrl,
-        detail: 'high',
-      }
-
-  const startedAt = Date.now()
-
-  try {
-    const aiResponse = await openai.responses.create({
-      model: 'gpt-5.4-mini',
-      input: [
-        {
-          role: 'user',
-          content: [
-            {
-              type: 'input_text',
-              text: 'Read this Greek electricity bill. Extract the account holder’s full name, street and number, postal code, city or area, and the electricity supply number labeled Αριθμός Παροχής. Do not confuse it with the meter number, account number, or payment reference. Return an empty string for any field you cannot read. Never guess. Preserve the text as printed.',
-            },
-            modelFileInput,
-          ],
-        },
-      ],
-      text: {
-        format: {
-          type: 'json_schema',
-          name: 'electricity_bill_fields',
-          strict: true,
-          schema: billFieldsSchema,
-        },
-      },
-    })
-
-    const responseTimeMs = Date.now() - startedAt
-
-
-    if (!aiResponse.output_text) {
-     return response.status(502).json({error: 'The model returned no readable fields'})  
+const modelInput = isPdf
+  ? {
+      type: 'document',
+      data: base64File,
+      mime_type: detectedMimeType,
+    }
+  : {
+      type: 'image',
+      data: base64File,
+      mime_type: detectedMimeType,
     }
 
-    return response.json({
-      fields: JSON.parse(aiResponse.output_text),
-      metrics: {
-        responseTimeMs,
-        inputTokens: aiResponse.usage.input_tokens,
-        outputTokens: aiResponse.usage.output_tokens,
+const startedAt = Date.now()
+
+try {
+  const geminiResponse = await gemini.interactions.create({
+    model: 'gemini-3.8-flash',
+    input: [
+      {
+        type: 'text',
+        text: 'Read this Greek electricity bill. Extract the account holder’s full name, street and number, postal code, city or area, and the electricity supply number labeled Αριθμός Παροχής. Do not confuse it with the meter number, account number, or payment reference. Return an empty string for any field you cannot read. Never guess. Preserve the text as printed.',
       },
-    })
-  } 
-  catch (error) {
-    console.error('Bill extraction failed', error.message)
-    return response.status(502).json({error: 'The bill could not be analyzed. Please try again.'})
+      modelInput,
+    ],
+    response_format: {
+      type: 'text',
+      mime_type: 'application/json',
+      schema: billFieldsSchema,
+    },
+  })
+
+  const responseTimeMs = Date.now() - startedAt
+  const usage = geminiResponse.usage ?? {}
+
+  if (!geminiResponse.output_text) {
+    return response.status(502).json({ error: 'The model returned no readable fields.' })
   }
+
+  return response.json({
+    fields: JSON.parse(geminiResponse.output_text),
+    metrics: {
+      responseTimeMs,
+      inputTokens: usage.total_input_tokens ?? 0,
+      outputTokens:
+        (usage.total_output_tokens ?? 0) + (usage.total_thought_tokens ?? 0),
+      thoughtTokens: usage.total_thought_tokens ?? 0,
+    },
+  })
+} catch (error) {
+  console.error('Gemini extraction failed:', error.message)
+  return response.status(502).json({ error: 'The bill could not be analyzed. Please try again.' })
+}
 })
 
+app.use(express.static('dist'))
+
 app.listen(port, ()=> {
-    console.log(`Server listeng on http://localhost:${port}`)
+    console.log(`Server listening on http://localhost:${port}`)
 })
