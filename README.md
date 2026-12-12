@@ -68,7 +68,7 @@
 (input tokens × τιμή input + billable output tokens × τιμή output) / 1.000.000 / USD ανά EUR
 ```
 
-Στον υπολογισμό τα output tokens περιλαμβάνουν τα tokens σκέψης. Οι τιμές που καταγράφηκαν στις 12/12/2026 είναι $0,75 ανά εκατομμύριο input tokens και $3,75 ανά εκατομμύριο output tokens, με ισοτιμία αναφοράς της ΕΚΤ στις 11/12/2026: 1 EUR = 1,0820 USD. Οι τιμές API και οι συναλλαγματικές ισοτιμίες μεταβάλλονται. [Τιμοκατάλογος Gemini API](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash) · [Ισοτιμίες αναφοράς ΕΚΤ](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html).
+Στον υπολογισμό χρησιμοποιούνται τα billable output tokens, δηλαδή τα tokens της τελικής απόκρισης μαζί με τα tokens σκέψης. Οι τιμές που καταγράφηκαν στις 12/12/2026 είναι $0,75 ανά εκατομμύριο input tokens και $3,75 ανά εκατομμύριο output tokens, με ισοτιμία αναφοράς της ΕΚΤ στις 11/12/2026: 1 EUR = 1,0820 USD. Οι τιμές API και οι συναλλαγματικές ισοτιμίες μεταβάλλονται. [Τιμοκατάλογος Gemini API](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash) · [Ισοτιμίες αναφοράς ΕΚΤ](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html).
 
 ## Τεχνολογίες και λειτουργία
 
