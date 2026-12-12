@@ -140,6 +140,7 @@ try {
 
  extractionResults.push({
   billNumber: extractionResults.length + 1,
+  sourceFile: billfile.name,
   model: pricing.model,
   fields: result.fields,
   metrics: result.metrics,
