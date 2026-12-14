@@ -12,8 +12,9 @@
     "metrics": {
       "responseTimeMs": 28733,
       "inputTokens": 1140,
-      "outputTokens": 677,
-      "thoughtTokens": 610
+      "outputTokens": 67,
+      "thoughtTokens": 610,
+      "billableOutputTokens": 677
     },
     "cost": {
       "actualFreeTierCostEur": 0,
@@ -52,8 +53,9 @@
     "metrics": {
       "responseTimeMs": 49460,
       "inputTokens": 1672,
-      "outputTokens": 826,
-      "thoughtTokens": 724
+      "outputTokens": 102,
+      "thoughtTokens": 724,
+      "billableOutputTokens": 826
     },
     "cost": {
       "actualFreeTierCostEur": 0,
@@ -92,8 +94,9 @@
     "metrics": {
       "responseTimeMs": 78140,
       "inputTokens": 1140,
-      "outputTokens": 354,
-      "thoughtTokens": 289
+      "outputTokens": 65,
+      "thoughtTokens": 289,
+      "billableOutputTokens": 354
     },
     "cost": {
       "actualFreeTierCostEur": 0,
