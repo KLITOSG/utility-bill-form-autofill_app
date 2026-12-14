@@ -62,15 +62,15 @@ Requirements: Node.js, npm, and a Google Gemini API key.
 
 ## Results and cost calculation
 
-[`results.json`](./results.json) contains the results for the three bills, including response time, input and output token counts, and thinking token counts.
+[`phase-a/results.json`](./phase-a/results.json) contains the results for the three bills, including response time, input and output token counts, and thinking token counts. `outputTokens` counts the final response, while `billableOutputTokens` adds the thinking tokens because the provider charges for them as output.
 
 Each record includes an estimated free-tier cost (€0 while usage remains within the free quota) and an estimate using the standard published paid rates:
 
 ```text
-(input tokens × input price + output tokens × output price) / 1,000,000 / USD per EUR
+(input tokens × input price + billable output tokens × output price) / 1,000,000 / USD per EUR
 ```
 
-Output tokens in this calculation include thinking tokens. The prices recorded on 12 December 2026 were $0.75 per million input tokens and $3.75 per million output tokens. Currency conversion uses the ECB reference rate published on 11 December 2026: 1 EUR = 1.0820 USD. API prices and exchange rates may change. [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash) · [ECB reference rates](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html).
+The calculation uses billable output tokens: final response tokens plus thinking tokens. The prices recorded on 12 December 2026 were $0.75 per million input tokens and $3.75 per million output tokens. Currency conversion uses the ECB reference rate published on 11 December 2026: 1 EUR = 1.0820 USD. API prices and exchange rates may change. [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash) · [ECB reference rates](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html).
 
 ## Technology and operation
 
