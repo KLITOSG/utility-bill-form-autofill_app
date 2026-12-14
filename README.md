@@ -1,5 +1,7 @@
 # Εξαγωγή στοιχείων από λογαριασμό ηλεκτρικού ρεύματος
 
+**English version:** [README.en.md](./README.en.md)
+
 ## Ζωντανή εφαρμογή
 
 [Άνοιγμα demo](https://utility-bill-form-autofill-app.onrender.com/)
